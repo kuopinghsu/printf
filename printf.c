@@ -205,12 +205,14 @@ static char* uint_to_str(uint64_t value, char *buf, const int base, bool upperca
             *(--ptr) = digits[r];
             value = q;
         }
+#if 0
     } else {
         // Fallback for other bases (should rarely be used)
         while (value > 0) {
             *(--ptr) = digits[value % base];
             value /= base;
         }
+#endif
     }
 #else
     // Standard implementation using hardware division/modulo
