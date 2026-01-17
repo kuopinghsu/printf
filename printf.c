@@ -171,37 +171,37 @@ static char* uint_to_str(uint64_t value, char *buf, const int base, bool upperca
         // Uses the multiply-by-reciprocal method
         while (value > 0) {
             uint64_t q, r;
-            
+
             // For small values, use simple subtraction
             if (value < 10) {
                 *(--ptr) = digits[value];
                 break;
             }
-            
+
             // Optimized division by 10 using multiplication
             // q = (value * 0x1999999999999999ULL + value) >> 64;
             // This works because 0x1999999999999999 ≈ 2^64 / 10
-            
+
             // Alternative: use shift and subtract method
             // q ≈ (value >> 1) + (value >> 2) + (value >> 5) + (value >> 6) + ...
             // Simplified: q ≈ value * 0.1
-            
+
             // Method: q = ((value >> 1) + (value >> 2)) >> 2 for approximation
             q = value >> 1;           // value / 2
-            q += value >> 2;          // + value / 4  
+            q += value >> 2;          // + value / 4
             q += q >> 4;              // + value / 16
             q += q >> 8;              // + value / 256
             q += q >> 16;             // + value / 65536
             q += q >> 32;             // + value / 4294967296 (for 64-bit)
             q >>= 3;                  // divide by 8 to get approximately value/10
-            
+
             // Calculate remainder and adjust if needed
             r = value - (q << 3) - (q << 1); // r = value - q*10 = value - q*8 - q*2
             if (r >= 10) {
                 q++;
                 r -= 10;
             }
-            
+
             *(--ptr) = digits[r];
             value = q;
         }

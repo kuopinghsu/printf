@@ -182,7 +182,7 @@ printf("Buffer contains: %s (length: %d)\n", buffer, len);
 ## Compiler Compatibility
 
 - **GCC** (4.8+)
-- **Clang** (3.5+)  
+- **Clang** (3.5+)
 - **RISC-V GCC** (xPack toolchain)
 - **MSVC** (2015+)
 - **IAR** (7.0+)
@@ -227,7 +227,7 @@ printf("Buffer contains: %s (length: %d)\n", buffer, len);
 
 **Configuration Recommendations:**
 - **Floating Point Impact**: Disabling float saves **1,176-1,248 bytes** (25-29% reduction)
-- **Division Optimization**: Using hardware division saves **232-304 bytes** (5-9% reduction)  
+- **Division Optimization**: Using hardware division saves **232-304 bytes** (5-9% reduction)
 - **Minimal Size**: Use `-DPRINTF_DISABLE_FLOAT -DPRINTF_USE_HARDWARE_DIV` for smallest footprint
 
 ## License
